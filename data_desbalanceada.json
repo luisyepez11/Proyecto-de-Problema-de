@@ -1,0 +1,35 @@
+{
+  "proyecto": "Tarea Método Húngaro - Análisis de Carga 2026",
+  "configuracion": {
+    "moneda": "miles de USD",
+    "algoritmo_asignacion": "Hungaro"
+  },
+  "escenarios": [
+    {
+      "periodo": "Q1_Exceso_Personal",
+      "tipo_problema": "asignacion",
+      "datos": {
+        "origenes": ["Programador_1", "Programador_2", "Programador_3", "Programador_4"],
+        "destinos": ["Tarea_A", "Tarea_B", "Tarea_C"],
+        "matriz_costos": [
+          [10, 15, 9],
+          [14, 18, 12],
+          [6, 14, 12],
+          [9, 13, 14]
+        ]
+      }
+    },
+    {
+      "periodo": "Q2_Exceso_Tareas",
+      "tipo_problema": "asignacion",
+      "datos": {
+        "origenes": ["Programador_Alfa", "Programador_Beta"],
+        "destinos": ["Tarea_1", "Tarea_2", "Tarea_3", "Tarea_4"],
+        "matriz_costos": [
+          [5, 8, 10, 2],
+          [7, 4, 6, 9]
+        ]
+      }
+    }
+  ]
+}

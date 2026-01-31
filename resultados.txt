@@ -1,0 +1,110 @@
+
+Mes 1
+
+==================================================
+       RESULTADOS: MODELO DE TRANSPORTE (VOGEL)
+==================================================
+DESGLOSE DE ENVÍOS:
+  • De [Planta A] a [Centro 1]
+    Cantidad: 100 unidades | Costo Unit: 10.0 | Subtotal: 1000.0
+  • De [Planta A] a [Centro 2]
+    Cantidad: 400 unidades | Costo Unit: 15.0 | Subtotal: 6000.0
+  • De [Planta B] a [Centro 1]
+    Cantidad: 300 unidades | Costo Unit: 12.0 | Subtotal: 3600.0
+  • De [Planta B] a [Centro 3]
+    Cantidad: 400 unidades | Costo Unit: 14.0 | Subtotal: 5600.0
+MATRIZ DE ASIGNACIÓN (CANTIDADES):
+[[100. 400.   0.]
+ [300.   0. 400.]]
+==================================================
+
+COSTO TOTAL DE DISTRIBUCIÓN: 16200.0
+Mes 2
+
+==================================================
+       RESULTADOS: MODELO DE TRANSPORTE (VOGEL)
+==================================================
+DESGLOSE DE ENVÍOS:
+  • De [Planta A] a [Centro 1]
+    Cantidad: 100 unidades | Costo Unit: 11.0 | Subtotal: 1100.0
+  • De [Planta A] a [Centro 2]
+    Cantidad: 400 unidades | Costo Unit: 14.0 | Subtotal: 5600.0
+  • De [Planta B] a [Centro 1]
+    Cantidad: 300 unidades | Costo Unit: 13.0 | Subtotal: 3900.0
+  • De [Planta B] a [Centro 3]
+    Cantidad: 400 unidades | Costo Unit: 15.0 | Subtotal: 6000.0
+MATRIZ DE ASIGNACIÓN (CANTIDADES):
+[[100. 400.   0.]
+ [300.   0. 400.]]
+==================================================
+
+COSTO TOTAL DE DISTRIBUCIÓN: 16600.0
+```text
+================================================================================
+       ANÁLISIS COMPARATIVO DE RESULTADOS: MÉTODO DE TRANSPORTE (VOGEL)
+================================================================================
+
+RESUMEN GENERAL DE OPERACIONES
+--------------------------------------------------------------------------------
+  PERIODO       COSTO TOTAL    VARIACIÓN ($)   VARIACIÓN (%)   ESTADO LOGÍSTICO
+--------------------------------------------------------------------------------
+  Mes 1         16,200.0       ---             ---             Línea Base
+  Mes 2         16,600.0       + 400.0         + 2.47%         Incremento
+--------------------------------------------------------------------------------
+
+COMPARATIVA DE COSTOS UNITARIOS POR RUTA
+--------------------------------------------------------------------------------
+  RUTA (Origen -> Destino)     MES 1    MES 2    DIFERENCIA   IMPACTO
+--------------------------------------------------------------------------------
+  Planta A -> Centro 1         10.0     11.0     + 1.0        Crítico (Aumento)
+  Planta A -> Centro 2         15.0     14.0     - 1.0        Positivo (Ahorro)
+  Planta B -> Centro 1         12.0     13.0     + 1.0        Crítico (Aumento)
+  Planta B -> Centro 3         14.0     15.0     + 1.0        Crítico (Aumento)
+--------------------------------------------------------------------------------
+
+ANÁLISIS ESTRUCTURAL DE LA ASIGNACIÓN
+--------------------------------------------------------------------------------
+La matriz de asignación se mantuvo IDÉNTICA en ambos periodos:
+
+  Asignación (Unidades):
+  - Planta A: 100 a Centro 1 | 400 a Centro 2  (Total: 500 unidades)
+  - Planta B: 300 a Centro 1 | 400 a Centro 3  (Total: 700 unidades)
+
+  Demanda Satisfecha:
+  - Centro 1: 400 unidades
+  - Centro 2: 400 unidades
+  - Centro 3: 400 unidades
+
+--------------------------------------------------------------------------------
+OBSERVACIONES ANALÍTICAS
+--------------------------------------------------------------------------------
+1. ESTABILIDAD DE RUTA: A pesar de las fluctuaciones en los costos unitarios de
+   transporte, el modelo de Vogel determinó que la estructura de distribución 
+   óptima no varía. Esto indica que la configuración actual es robusta frente 
+   a cambios marginales en los precios.
+
+2. IMPACTO INFLACIONARIO: Se observa un incremento generalizado en los costos de
+   envío en 3 de las 4 rutas activas. La única ruta que presentó una mejora fue
+   "Planta A a Centro 2", pero el ahorro de $400 en esa ruta fue insuficiente 
+   para compensar el aumento de $800 sumado de las otras tres rutas.
+
+3. CONCENTRACIÓN DE CARGA: La Planta B sigue siendo el proveedor principal del
+   Centro 1 (aporta el 75% de su demanda) y el proveedor único del Centro 3. 
+   Cualquier fluctuación futura en los costos de la Planta B tendrá un impacto 
+   mayor en el costo total que las variaciones en la Planta A.
+
+--------------------------------------------------------------------------------
+CONCLUSIONES
+--------------------------------------------------------------------------------
+• El costo total de distribución aumentó un 2.47% en el Mes 2, alcanzando los 
+  16,600.0 unidades monetarias.
+• El modelo es altamente sensible al incremento de costos en la Planta B, ya 
+  que esta maneja el mayor volumen de carga (700 unidades vs 500 de Planta A).
+• La estrategia óptima sigue siendo enviar el 100% de la capacidad de ambas 
+  plantas a los centros asignados, lo que sugiere que no hay sobreoferta en 
+  el sistema.
+• Se recomienda monitorear los costos unitarios de la Planta B a Centro 3, 
+  ya que es la ruta individual con mayor peso en el presupuesto (6,000.0).
+
+================================================================================
+```

@@ -1,0 +1,22 @@
+{
+  "proyecto": "Tarea Método Húngaro - Problema 2",
+  "configuracion": {
+    "moneda": "miles de USD",
+    "algoritmo_asignacion": "Hungaro"
+  },
+  "escenarios": [
+    {
+      "periodo": "Asignacion_Programadores",
+      "tipo_problema": "asignacion",
+      "datos": {
+        "origenes": ["Programador_1", "Programador_2", "Programador_3"],
+        "destinos": ["Modulo_1", "Modulo_2", "Modulo_3"],
+        "matriz_costos": [
+          [10, 9, 16],
+          [10, 15, 13],
+          [16, 14, 10]
+        ]
+      }
+    }
+  ]
+}
